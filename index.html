@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>한컨설팅 AX 교육 · 1일차 실습 가이드</title>
+<style>
+  :root{
+    --teal:#0f766e; --teal-d:#0b5d56; --teal-l:#ccfbf1; --coral:#fb7185; --coral-d:#e11d48;
+    --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --bg:#f1f5f4; --card:#fff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"Pretendard",Segoe UI,Roboto,sans-serif;background:var(--bg);
+       color:var(--ink);line-height:1.65;padding:0 0 80px}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  header{background:linear-gradient(135deg,var(--teal),var(--teal-d));color:#fff;padding:48px 0 40px;margin-bottom:36px}
+  header .wrap{display:flex;flex-direction:column;gap:8px}
+  .badge{display:inline-block;background:rgba(255,255,255,.18);padding:4px 12px;border-radius:20px;font-size:12.5px;width:fit-content;font-weight:600}
+  h1{font-size:27px;font-weight:800;letter-spacing:-.02em}
+  .lead{font-size:15px;opacity:.92}
+  h2{font-size:19px;font-weight:700;margin:34px 0 4px;color:var(--teal-d)}
+  .prep{background:var(--teal-l);border-radius:12px;padding:16px 18px;font-size:14.5px;display:flex;gap:10px;align-items:center}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 22px 20px;margin-top:16px;box-shadow:0 2px 10px rgba(15,118,110,.05)}
+  .step .n{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;
+           background:var(--teal);color:#fff;font-weight:700;font-size:15px;margin-right:10px}
+  .step h3{display:inline;font-size:17px;font-weight:700;vertical-align:middle}
+  .step ol,.step ul{margin:14px 0 0 8px;padding-left:22px}
+  .step li{margin:7px 0;font-size:14.5px}
+  .step li b{color:var(--teal-d)}
+  code{background:#f1f5f4;border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:13px;font-family:ui-monospace,Menlo,monospace;color:var(--coral-d)}
+  a.link{color:var(--teal);font-weight:700;text-decoration:none;border-bottom:2px solid var(--teal-l)}
+  .key{background:#fff7ed;border:1px solid #fed7aa;border-left:4px solid var(--coral);border-radius:10px;padding:14px 16px;margin-top:16px;font-size:14px}
+  .tip{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:14px 16px;margin-top:14px;font-size:13.5px}
+  .warn{background:#fff1f2;border:1px solid #fecdd3;border-radius:10px;padding:14px 16px;margin-top:14px;font-size:13.5px;color:var(--coral-d)}
+  .cta{display:block;text-align:center;background:var(--teal);color:#fff;padding:15px;border-radius:12px;font-weight:700;font-size:16px;text-decoration:none;margin-top:18px}
+  .cta:hover{background:var(--teal-d)}
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:48px}
+  .emoji{font-size:18px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="badge">한컨설팅 AX 교육 · 1일차 실습</span>
+    <h1>내 손으로 AI 봇 만들기</h1>
+    <p class="lead">텔레그램 봇을 AI 에이전트(Hermes)에 직접 연결해, 나만의 AI 비서를 켜는 실습입니다.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="prep"><span class="emoji">📱</span><div><b>준비물</b> — 스마트폰의 <b>텔레그램(Telegram) 앱</b> 하나면 됩니다. (없으면 앱스토어에서 먼저 설치)</div></div>
+
+  <h2>실습 순서 (약 10분)</h2>
+
+  <div class="step">
+    <span class="n">1</span><h3>텔레그램에서 내 봇 만들기</h3>
+    <ol>
+      <li>텔레그램 검색창에 <code>@BotFather</code> 입력 → 파란 인증마크(✓) 계정 선택</li>
+      <li><code>/newbot</code> 전송</li>
+      <li>봇의 <b>표시 이름</b> 입력 (예: <i>홍길동 AI비서</i>)</li>
+      <li>봇의 <b>username</b> 입력 — 반드시 <code>_bot</code> 으로 끝나야 함 (예: <code>hong_ax_bot</code>)</li>
+      <li>BotFather가 주는 <b>토큰</b>을 복사 (예: <code>8123456789:AAH...</code>)</li>
+    </ol>
+    <div class="warn">⚠️ <b>토큰은 비밀번호와 같습니다.</b> 남에게 공유하지 마세요. (실습 후 강사가 일괄 정리합니다)</div>
+  </div>
+
+  <div class="step">
+    <span class="n">2</span><h3>실습 사이트 접속 & 연결</h3>
+    <ol>
+      <li>아래 버튼으로 실습 사이트 접속</li>
+      <li><b>접근코드</b> 입력 (강사가 현장에서 알려드립니다 🔑)</li>
+      <li><b>내 텔레그램 유저네임</b> 입력 (예: <code>hong_gildong</code>, @ 없이)</li>
+      <li><b>봇 토큰</b> 붙여넣기 → <b>「봇 연결하기」</b> 클릭</li>
+    </ol>
+    <a class="cta" href="https://bot.chatsapiens.com" target="_blank">🔗 실습 사이트 열기 — bot.chatsapiens.com</a>
+    <div class="tip">💡 텔레그램 유저네임은 텔레그램 <b>설정 → 사용자 이름</b>에서 확인 (없으면 하나 만들어 두세요)</div>
+  </div>
+
+  <div class="step">
+    <span class="n">3</span><h3>봇과 페어링 (본인 확인)</h3>
+    <ol>
+      <li>텔레그램에서 <b>방금 만든 내 봇</b>을 찾아 <code>/start</code> 전송</li>
+      <li>봇이 답으로 주는 <b>페어링 코드</b>를 복사</li>
+      <li>실습 사이트에 그 코드를 입력 → <b>「연결 완료하기」</b></li>
+    </ol>
+  </div>
+
+  <div class="step">
+    <span class="n">4</span><h3>내 AI 봇과 대화하기 🎉</h3>
+    <ul>
+      <li>텔레그램에서 내 봇에게 자유롭게 말을 걸어보세요</li>
+      <li>예: <i>"안녕, 너 누구야?"</i> / <i>"AX 컨설팅 제안서 목차 짜줘"</i></li>
+      <li>AI가 응답하면 <b>성공!</b> 내 봇이 AI 에이전트에 연결된 거예요</li>
+    </ul>
+  </div>
+
+  <div class="key">
+    <b>🔑 접근코드</b> — 보안을 위해 <b>강사가 현장에서 직접 안내</b>합니다. 사이트에서 코드 입력 칸이 나오면 받은 코드를 넣으세요.
+  </div>
+
+  <h2>잘 안 될 때</h2>
+  <div class="step" style="margin-top:14px">
+    <ul style="margin-left:0">
+      <li><b>"접근코드가 올바르지 않습니다"</b> → 강사에게 코드 재확인</li>
+      <li><b>"봇 토큰 형식 오류"</b> → BotFather가 준 토큰을 공백 없이 다시 붙여넣기</li>
+      <li><b>"이미 등록된 봇"</b> → 같은 봇은 한 번만 연결됩니다. 새 봇을 만들거나 강사에게 문의</li>
+      <li><b>봇이 응답 안 함</b> → 페어링(3단계)이 끝났는지 확인, 안 되면 강사 호출</li>
+    </ul>
+  </div>
+
+  <footer>한컨설팅 AX 교육 · 실습 인프라: Hermes Agent + bot.chatsapiens.com</footer>
+</div>
+</body>
+</html>
